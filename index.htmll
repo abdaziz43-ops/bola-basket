@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labakkang Hoop Challenge - Basket Edu SMKN 6 Pangkep</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #334155;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+      --accent-teal: #14b8a6;
+      --accent-gold: #facc15;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #091326 0%, #10243e 55%, #0c3b3a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-orange-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .btn-teal {
+      background: var(--accent-teal);
+      color: #062221;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: #0d9488;
+      color: #fff;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .hud-card {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .hud-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--accent-gold);
+    }
+
+    .court-panel {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .stage-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .stage-badge {
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      background: #1d4ed8;
+    }
+
+    .action-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-panel {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #475569;
+      border-color: var(--accent-gold);
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.25);
+      border-color: var(--success);
+      color: #dcfce7;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border-left: 4px solid var(--accent-gold);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .feedback-title.ok {
+      color: #4ade80;
+    }
+
+    .feedback-title.bad {
+      color: #f87171;
+    }
+
+    .feedback-desc {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .feedback-next {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .summary-panel {
+      display: none;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .summary-panel.show {
+      display: block;
+    }
+
+    .summary-panel h2 {
+      color: var(--accent-gold);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .review-list {
+      text-align: left;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .review-list ul {
+      margin-left: 18px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="brand">
+        <h1>Labakkang Hoop Challenge</h1>
+        <p>Game Edukasi Permainan Bola Basket • SMKN 6 Pangkep</p>
+      </div>
+      <div class="header-controls">
+        <button class="btn-teal" id="btnQuickMode">Mode Latihan Cepat</button>
+        <button class="btn-secondary" id="btnSound">Suara: ON</button>
+        <button class="btn-secondary" id="btnRestart">Mulai Ulang</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Papan skor permainan">
+      <div class="hud-card">
+        <div class="hud-label">Skor Tim</div>
+        <div class="hud-value" id="hudScore">0</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Soal Benar</div>
+        <div class="hud-value" id="hudCorrect">0/0</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Streak Benar</div>
+        <div class="hud-value" id="hudStreak">0</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">Babak / Progres</div>
+        <div class="hud-value" id="hudStage">1</div>
+      </div>
+    </section>
+
+    <section class="court-panel">
+      <div class="stage-banner">
+        <span class="stage-badge" id="stageLabel">Babak 1: Teknik Dasar Bola Basket</span>
+        <span id="questionCounter" class="status-text">Tantangan 1</span>
+      </div>
+      <canvas id="courtCanvas" width="860" height="270"></canvas>
+      <div class="action-bar">
+        <div class="status-text" id="statusText">
+          Jawab tantangan taktik di bawah untuk menentukan akurasi tembakan ke ring!
+        </div>
+        <button class="btn-primary" id="btnShootManual" disabled>Tembak Bola</button>
+      </div>
+    </section>
+
+    <section class="quiz-panel" id="quizPanel">
+      <div class="question-meta">
+        <span id="topicBadge">Teknik Dasar</span>
+        <span id="pointValue">+100 Poin Bonus</span>
+      </div>
+      <div class="question-text" id="questionText">Memuat soal...</div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-desc" id="feedbackDesc"></div>
+        <div class="feedback-next">
+          <button class="btn-primary" id="btnNextQuestion">Lanjut Tantangan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-panel" id="summaryPanel">
+      <h2>Rekap Pertandingan SMKN 6 Pangkep</h2>
+      <p id="summarySubtitle" class="status-text"></p>
+      <div class="summary-stats">
+        <div class="hud-card">
+          <div class="hud-label">Skor Akhir</div>
+          <div class="hud-value" id="finalScore">0</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Akurasi Jawaban</div>
+          <div class="hud-value" id="finalAccuracy">0%</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Streak Terbaik</div>
+          <div class="hud-value" id="finalStreak">0</div>
+        </div>
+      </div>
+      <div class="review-list" id="reviewBox"></div>
+      <button class="btn-primary" id="btnPlayAgain">Main Lagi dari Awal</button>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // Babak 1: Teknik Dasar
+      {
+        stage: 1,
+        stageName: "Babak 1: Teknik Dasar Bola Basket",
+        topic: "Teknik Dasar • Passing",
+        question: "Operan setinggi dada dengan kedua tangan yang paling tepat digunakan untuk mengoper bola secara cepat dan lurus kepada rekan setim yang tidak dijaga ketat adalah...",
+        options: [
+          "Chest pass",
+          "Bounce pass",
+          "Overhead pass",
+          "Baseball pass"
+        ],
+        answer: 0,
+        explanation: "Chest pass dilakukan dari depan dada menuju dada penerima dengan dorongan kedua lengan agar bola meluncur cepat dan akurat."
+      },
+      {
+        stage: 1,
+        stageName: "Babak 1: Teknik Dasar Bola Basket",
+        topic: "Teknik Dasar • Passing",
+        question: "Kapan operan pantul (bounce pass) paling efektif dipakai saat pertandingan berlangsung?",
+        options: [
+          "Saat ingin melempar bola dari ujung ke ujung lapangan",
+          "Saat melewati hadangan lawan di depan dengan memantulkan bola ke lantai",
+          "Saat mengoper bola di atas kepala lawan yang lebih pendek",
+          "Saat memulai permainan setelah pelanggaran foul"
+        ],
+        answer: 1,
+        explanation: "Bounce pass memantulkan bola sekitar dua pertiga jarak ke arah penerima sehingga menyulitkan lawan yang menjaga di depan."
+      },
+      {
+        stage: 1,
+        stageName: "Babak 1: Teknik Dasar Bola Basket",
+        topic: "Teknik Dasar • Dribble",
+        question: "Teknik menggiring bola rendah dan terkendali sambil melindungi bola dengan tubuh saat dikawal ketat lawan disebut...",
+        options: [
+          "Speed dribble",
+          "Control dribble",
+          "Pivot",
+          "Jump shoot"
+        ],
+        answer: 1,
+        explanation: "Control dribble menjaga pantulan bola tetap rendah dan dekat tubuh agar tidak mudah direbut lawan saat pressing ketat."
+      },
+      {
+        stage: 1,
+        stageName: "Babak 1: Teknik Dasar Bola Basket",
+        topic: "Teknik Dasar • Footwork & Shooting",
+        question: "Gerakan memutar badan dengan satu kaki tetap menempel di lantai sebagai poros (kaki tumpu) tanpa mengangkat kaki tersebut disebut...",
+        options: [
+          "Lay-up shoot",
+          "Pivot",
+          "Fast break",
+          "Rebound"
+        ],
+        answer: 1,
+        explanation: "Pivot menjaga kaki tumpu tetap di titik yang sama sambil memutar badan untuk mencari sudut operan atau tembakan yang aman."
+      },
+
+      // Babak 2: Peraturan & Pelanggaran
+      {
+        stage: 2,
+        stageName: "Babak 2: Peraturan & Pelanggaran",
+        topic: "Pelanggaran • Travelling",
+        question: "Pemain berhenti menggiring bola, lalu melangkah atau menggeser kaki tumpunya tanpa mengoper atau menembak. Pelanggaran ini disebut...",
+        options: [
+          "Double dribble",
+          "Travelling",
+          "Three-second violation",
+          "Blocking foul"
+        ],
+        answer: 1,
+        explanation: "Travelling terjadi ketika pemain membawa bola bergerak secara ilegal setelah berhenti mendribel atau saat menetapkan kaki tumpu."
+      },
+      {
+        stage: 2,
+        stageName: "Babak 2: Peraturan & Pelanggaran",
+        topic: "Pelanggaran • Double Dribble",
+        question: "Seorang pemain sudah berhenti mendribel dan memegang bola dengan dua tangan, lalu mulai mendribel lagi. Apa pelanggarannya?",
+        options: [
+          "Double dribble",
+          "Travelling",
+          "Goaltending",
+          "Shot clock violation"
+        ],
+        answer: 0,
+        explanation: "Double dribble terjadi ketika pemain mendribel kembali setelah menghentikan dribble sebelumnya, atau mendribel dengan dua tangan bersamaan."
+      },
+      {
+        stage: 2,
+        stageName: "Babak 2: Peraturan & Pelanggaran",
+        topic: "Sistem Skor",
+        question: "Tembakan masuk yang dilepaskan dari luar garis busur (three-point line) pada permainan resmi bernilai...",
+        options: [
+          "1 poin",
+          "2 poin",
+          "3 poin",
+          "4 poin"
+        ],
+        answer: 2,
+        explanation: "Tembakan dari luar garis three-point bernilai 3 poin, tembakan lapangan di dalam garis bernilai 2 poin, dan free throw bernilai 1 poin."
+      },
+      {
+        stage: 2,
+        stageName: "Babak 2: Peraturan & Pelanggaran",
+        topic: "Aturan Area Kunci",
+        question: "Pelanggaran three-second violation terjadi ketika pemain penyerang berada terlalu lama di area...",
+        options: [
+          "Bangku cadangan tim sendiri",
+          "Daerah terlarang (restricted/key area) di bawah ring lawan saat tim menguasai bola",
+          "Luar garis samping lapangan",
+          "Lingkaran tengah lapangan saat jump ball"
+        ],
+        answer: 1,
+        explanation: "Pemain penyerang tidak boleh berada lebih dari 3 detik berturut-turut di area key/terlarang di bawah keranjang lawan saat timnya menguasai bola."
+      },
+
+      // Babak 3: Taktik & Posisi Pemain
+      {
+        stage: 3,
+        stageName: "Babak 3: Taktik & Kerja Sama Tim",
+        topic: "Taktik • Fast Break",
+        question: "Serangan balik cepat dari pertahanan ke penyerangan sebelum lawan sempat mengatur formasi bertahan disebut...",
+        options: [
+          "Zone defense",
+          "Fast break",
+          "Free throw",
+          "Time-out"
+        ],
+        answer: 1,
+        explanation: "Fast break memanfaatkan transisi cepat dan keunggulan jumlah pemain di depan untuk mencetak angka mudah."
+      },
+      {
+        stage: 3,
+        stageName: "Babak 3: Taktik & Kerja Sama Tim",
+        topic: "Posisi Pemain",
+        question: "Posisi pemain yang umumnya bertugas mengatur alur serangan, membawa bola melewati garis tengah, dan membagi umpan adalah...",
+        options: [
+          "Center",
+          "Point Guard",
+          "Power Forward",
+          "Small Forward"
+        ],
+        answer: 1,
+        explanation: "Point Guard berfungsi sebagai pengatur ritme serangan ('jenderal lapangan') dan distributor bola utama tim."
+      },
+      {
+        stage: 3,
+        stageName: "Babak 3: Taktik & Kerja Sama Tim",
+        topic: "Taktik Bertahan",
+        question: "Strategi bertahan di mana setiap pemain menjaga area tertentu di lapangan (bukan menjaga satu pemain lawan secara khusus) disebut...",
+        options: [
+          "Man-to-man defense",
+          "Zone defense",
+          "Fast break",
+          "Give and go"
+        ],
+        answer: 1,
+        explanation: "Zone defense menugaskan tiap pemain menjaga zona tertentu, efektif meredam penetrasi ke area dalam ring."
+      },
+      {
+        stage: 3,
+        stageName: "Babak 3: Taktik & Kerja Sama Tim",
+        topic: "Posisi & Peran",
+        question: "Pemain yang umumnya berpostur tinggi dan berperan kuat dalam rebound, screen, serta penyelesaian dekat ring adalah...",
+        options: [
+          "Center",
+          "Point Guard",
+          "Shooting Guard",
+          "Scorer Guard"
+        ],
+        answer: 0,
+        explanation: "Center biasanya menempati area dekat keranjang untuk mengamankan rebound, memblok tembakan, dan mencetak angka jarak dekat."
+      }
+    ];
+
+    const state = {
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      answered: false,
+      quickMode: false,
+      soundEnabled: true,
+      missedTopics: new Set(),
+      ball: {
+        x: 150,
+        y: 185,
+        vx: 0,
+        vy: 0,
+        radius: 13,
+        flying: false,
+        scored: null
+      }
+    };
+
+    const canvas = document.getElementById("courtCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Web Audio API sederhana tanpa file eksternal
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.09);
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.32);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.32);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(140, audioCtx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.28);
+        }
+      } catch (_) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame(quickMode = false) {
+      state.quickMode = quickMode;
+      state.score = 0;
+      state.correctCount = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.currentIndex = 0;
+      state.missedTopics.clear();
+
+      if (quickMode) {
+        state.questions = shuffleArray(QUESTIONS).slice(0, 6);
+      } else {
+        state.questions = [...QUESTIONS];
+      }
+
+      document.getElementById("summaryPanel").classList.remove("show");
+      document.getElementById("quizPanel").style.display = "block";
+      resetBall();
+      renderQuestion();
+      updateHud();
+    }
+
+    function resetBall() {
+      state.ball = {
+        x: 155,
+        y: 192,
+        vx: 0,
+        vy: 0,
+        radius: 13,
+        flying: false,
+        scored: null
+      };
+    }
+
+    function launchBall(madeShot) {
+      resetBall();
+      state.ball.flying = true;
+      state.ball.scored = madeShot;
+
+      // Target ring berada di sekitar x=695, y=108
+      const targetX = madeShot ? 695 : 655;
+      const targetY = madeShot ? 104 : 138;
+      const flightTime = 38;
+      const gravity = 0.36;
+
+      state.ball.vx = (targetX - state.ball.x) / flightTime;
+      state.ball.vy = (targetY - state.ball.y - 0.5 * gravity * flightTime * flightTime) / flightTime;
+    }
+
+    function updateBall() {
+      const b = state.ball;
+      if (!b.flying) return;
+
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.36;
+
+      if (b.y > canvas.height - 26 - b.radius) {
+        b.y = canvas.height - 26 - b.radius;
+        b.vy = -b.vy * 0.52;
+        b.vx *= 0.78;
+        if (Math.abs(b.vy) < 1.2) {
+          b.flying = false;
+        }
+      }
+    }
+
+    function drawCourt() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Langit & nuansa pesisir/karst Pangkep di latar belakang
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+      skyGrad.addColorStop(0, "#1d4ed8");
+      skyGrad.addColorStop(1, "#38bdf8");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h * 0.65);
+
+      // Siluet bukit karst khas Pangkep
+      ctx.fillStyle = "rgba(15, 118, 110, 0.45)";
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.65);
+      ctx.lineTo(95, h * 0.34);
+      ctx.lineTo(190, h * 0.52);
+      ctx.lineTo(310, h * 0.28);
+      ctx.lineTo(440, h * 0.54);
+      ctx.lineTo(560, h * 0.36);
+      ctx.lineTo(680, h * 0.56);
+      ctx.lineTo(w, h * 0.42);
+      ctx.lineTo(w, h * 0.65);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lantai lapangan basket kayu/sintetis
+      const floorGrad = ctx.createLinearGradient(0, h * 0.65, 0, h);
+      floorGrad.addColorStop(0, "#d97706");
+      floorGrad.addColorStop(1, "#b45309");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, h * 0.65, w, h * 0.35);
+
+      // Garis batas lapangan
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.72);
+      ctx.lineTo(w, h * 0.72);
+      ctx.stroke();
+
+      // Tiang & papan pantul ring
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(748, 62, 12, h * 0.72 - 62);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(734, 52, 10, 74);
+
+      // Ring oranye
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(734, 106);
+      ctx.lineTo(682, 106);
+      ctx.stroke();
+
+      // Jaring tipis
+      ctx.strokeStyle = "rgba(255,255,255,0.65)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(686, 106);
+      ctx.lineTo(695, 134);
+      ctx.lineTo(705, 106);
+      ctx.lineTo(715, 134);
+      ctx.lineTo(726, 106);
+      ctx.stroke();
+
+      // Pemain SMKN 6 Pangkep
+      const px = 155;
+      const py = 186;
+
+      // Bayangan
+      ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(px, py + 28, 22, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Kepala
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(px, py - 24, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Jersey SMKN 6 Pangkep (teal & gold)
+      ctx.fillStyle = "#0d9488";
+      ctx.fillRect(px - 11, py - 12, 22, 22);
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 9px sans-serif";
+      ctx.fillText("S6", px - 6, py + 2);
+
+      // Kaki
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(px - 5, py + 10);
+      ctx.lineTo(px - 9, py + 27);
+      ctx.moveTo(px + 5, py + 10);
+      ctx.lineTo(px + 10, py + 27);
+      ctx.stroke();
+
+      // Bola basket
+      const b = state.ball;
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Garis bola
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius * 0.72, -0.7, 0.7);
+      ctx.stroke();
+    }
+
+    function updateHud() {
+      document.getElementById("hudScore").textContent = state.score;
+      document.getElementById("hudCorrect").textContent = `${state.correctCount}/${state.questions.length}`;
+      document.getElementById("hudStreak").textContent = state.streak;
+
+      const currentQ = state.questions[state.currentIndex];
+      document.getElementById("hudStage").textContent = currentQ ? `${currentQ.stage}/3` : "Selesai";
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) {
+        showSummary();
+        return;
+      }
+
+      state.answered = false;
+      document.getElementById("stageLabel").textContent = state.quickMode
+        ? "Mode Latihan Cepat • Campuran Materi"
+        : q.stageName;
+      document.getElementById("questionCounter").textContent = `Tantangan ${state.currentIndex + 1} dari ${state.questions.length}`;
+      document.getElementById("topicBadge").textContent = q.topic;
+
+      const bonus = 100 + state.streak * 25;
+      document.getElementById("pointValue").textContent = `+${bonus} Poin Bonus`;
+      document.getElementById("questionText").textContent = q.question;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.remove("show");
+      document.getElementById("btnShootManual").disabled = true;
+      document.getElementById("statusText").textContent =
+        "Pilih jawaban yang paling tepat untuk mengirim tembakan akurat ke ring!";
+
+      const optionsGrid = document.getElementById("optionsGrid");
+      optionsGrid.innerHTML = "";
+
+      const labels = ["A", "B", "C", "D"];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<strong>${labels[idx]}.</strong> ${optText}`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.currentIndex];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && selectedIdx !== q.answer) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const isCorrect = selectedIdx === q.answer;
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackTitle = document.getElementById("feedbackTitle");
+      const feedbackDesc = document.getElementById("feedbackDesc");
+      const btnNext = document.getElementById("btnNextQuestion");
+
+      if (isCorrect) {
+        const gained = 100 + state.streak * 25;
+        state.score += gained;
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+        }
+        playTone("correct");
+        launchBall(true);
+
+        feedbackTitle.textContent = `Tepat Sekali! Tembakan Masuk (+${gained} Poin)`;
+        feedbackTitle.className = "feedback-title ok";
+        document.getElementById("statusText").textContent =
+          "Swish! Keputusan taktik tepat membuat tembakan meluncur mulus ke ring.";
+      } else {
+        state.streak = 0;
+        state.missedTopics.add(q.topic);
+        playTone("wrong");
+        launchBall(false);
+
+        feedbackTitle.textContent = "Kurang Tepat! Bola Belum Masuk Ring";
+        feedbackTitle.className = "feedback-title bad";
+        document.getElementById("statusText").textContent =
+          "Bola meleset dari target. Pelajari pembahasan singkat di bawah sebelum lanjut.";
+      }
+
+      feedbackDesc.textContent = q.explanation;
+      feedbackBox.classList.add("show");
+      document.getElementById("btnShootManual").disabled = false;
+
+      btnNext.textContent =
+        state.currentIndex === state.questions.length - 1
+          ? "Lihat Rekap Pertandingan"
+          : "Lanjut Tantangan";
+
+      updateHud();
+    }
+
+    function showSummary() {
+      document.getElementById("quizPanel").style.display = "none";
+      const summaryPanel = document.getElementById("summaryPanel");
+      summaryPanel.classList.add("show");
+
+      const total = state.questions.length;
+      const accuracy = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+      document.getElementById("finalScore").textContent = state.score;
+      document.getElementById("finalAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("finalStreak").textContent = state.bestStreak;
+
+      let message = "Terus berlatih! Setiap sesi memperkuat pemahaman taktik dan aturan main.";
+      if (accuracy >= 85) {
+        message = "Luar biasa! Pemahaman basketmu sangat matang untuk turun di lapangan SMKN 6 Pangkep.";
+      } else if (accuracy >= 60) {
+        message = "Bagus! Dasar permainan sudah dikuasai, tinggal perkuat detail aturan dan transisi tim.";
+      }
+      document.getElementById("summarySubtitle").textContent = message;
+
+      const reviewBox = document.getElementById("reviewBox");
+      if (state.missedTopics.size === 0) {
+        reviewBox.innerHTML =
+          "<strong>Evaluasi Materi:</strong> Semua topik terjawab tepat! Kamu bisa mencoba mode lain atau mengulang untuk memecahkan skor tertinggi.";
+      } else {
+        const items = Array.from(state.missedTopics)
+          .map((topic) => `<li>${topic}</li>`)
+          .join("");
+        reviewBox.innerHTML =
+          `<strong>Materi yang Disarankan untuk Diulang:</strong><ul>${items}</ul>`;
+      }
+    }
+
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      state.currentIndex += 1;
+      resetBall();
+      renderQuestion();
+      updateHud();
+    });
+
+    document.getElementById("btnShootManual").addEventListener("click", () => {
+      const q = state.questions[state.currentIndex];
+      const wasCorrect = document.querySelector(".option-btn.correct:disabled") !== null &&
+        document.querySelector(".option-btn.wrong:disabled") === null;
+      if (q) launchBall(wasCorrect);
+    });
+
+    document.getElementById("btnRestart").addEventListener("click", () => {
+      startGame(state.quickMode);
+    });
+
+    document.getElementById("btnPlayAgain").addEventListener("click", () => {
+      startGame(false);
+    });
+
+    document.getElementById("btnQuickMode").addEventListener("click", () => {
+      startGame(true);
+    });
+
+    document.getElementById("btnSound").addEventListener("click", (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.target.textContent = `Suara: ${state.soundEnabled ? "ON" : "OFF"}`;
+    });
+
+    function loop() {
+      updateBall();
+      drawCourt();
+      requestAnimationFrame(loop);
+    }
+
+    startGame(false);
+    loop();
+  </script>
+</body>
+</html>
